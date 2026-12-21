@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>聚影自动签到</title>
+    <style>
+      :root { color-scheme: dark; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; background: #101217; color: #e8ecf3; }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 18px; }
+      header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      h1 { margin: 0; font-size: 18px; }
+      p.hint { margin: 4px 0 0; color: #8b95a7; font-size: 12px; }
+      button { border: 1px solid #2d3a4f; background: #1d2735; color: #e8ecf3; border-radius: 8px; padding: 8px 14px; font-size: 13px; cursor: pointer; }
+      button:disabled { opacity: .5; cursor: default; }
+      .status { margin: 14px 0; padding: 10px 12px; border: 1px solid #273041; background: #161b24; border-radius: 10px; font-size: 13px; color: #c9d3e3; }
+      table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+      th, td { border-bottom: 1px solid #222936; padding: 8px 6px; text-align: left; }
+      th { color: #9aa6ba; font-weight: 600; }
+      .ok { color: #4ade80; }
+      .fail { color: #f87171; }
+      .empty { color: #6b7587; padding: 12px 0; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>聚影自动签到</h1>
+        <p class="hint">每日普通签到，成功或失败都会写站内通知。</p>
+      </div>
+      <button id="run">立即签到</button>
+    </header>
+    <div class="status" id="status">正在加载签到记录…</div>
+    <table>
+      <thead>
+        <tr><th>日期</th><th>结果</th><th>积分</th><th>累计天数</th><th>消息</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>还没有签到记录。</div>
+    <script>
+      const statusEl = document.getElementById("status");
+      const rowsEl = document.getElementById("rows");
+      const emptyEl = document.getElementById("empty");
+      const runButton = document.getElementById("run");
+      function cell(text) {
+        const td = document.createElement("td");
+        td.textContent = text;
+        return td;
+      }
+      async function refresh() {
+        try {
+          const view = await window.drivevision.call("plugin.dataView");
+          const rows = view?.sections?.[0]?.rows ?? [];
+          rowsEl.textContent = "";
+          emptyEl.hidden = rows.length > 0;
+          for (const row of rows) {
+            const tr = document.createElement("tr");
+            tr.appendChild(cell(row.date));
+            const result = cell(row.result);
+            result.className = row.result === "成功" ? "ok" : "fail";
+            tr.appendChild(result);
+            tr.appendChild(cell(row.points ? "+" + row.points : "-"));
+            tr.appendChild(cell(row.totalDays ?? "-"));
+            tr.appendChild(cell(row.message || "-"));
+            rowsEl.appendChild(tr);
+          }
+          statusEl.textContent = rows.length ? "最近 14 次签到记录。" : "还没有签到记录。";
+        } catch (error) {
+          statusEl.textContent = "加载失败：" + (error?.message || error);
+        }
+      }
+      runButton.addEventListener("click", async () => {
+        runButton.disabled = true;
+        statusEl.textContent = "正在签到…";
+        try {
+          const result = await window.drivevision.call("checkin.run");
+          statusEl.textContent = result?.message || "已完成";
+          await refresh();
+        } catch (error) {
+          statusEl.textContent = "签到失败：" + (error?.message || error);
+        } finally {
+          runButton.disabled = false;
+        }
+      });
+      refresh();
+    </script>
+  </body>
+</html>

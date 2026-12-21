@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "jying-checkin",
+  "name": "聚影自动签到",
+  "description": "用聚影个人 API Key 每日自动签到，记录历史并发送站内通知。",
+  "version": "0.1.0",
+  "author": "zolan",
+  "apiVersion": "1.0",
+  "runtime": "wasm",
+  "activation": "toggle",
+  "entry": "plugin.wasm",
+  "capabilities": ["task"],
+  "permissions": {
+    "network": ["https://www.jying.top", "https://jying.top"],
+    "storage": true,
+    "secrets": true,
+    "http": true,
+    "scheduler": true,
+    "notifications": ["plugin.run_finished"],
+    "metadataSources": [],
+    "subscriptions": false,
+    "cloudClient": false,
+    "metadataProvider": false,
+    "notificationChannel": false,
+    "services": false,
+    "dataActions": false
+  },
+  "configFields": [
+    {
+      "key": "apiKey",
+      "label": "聚影个人 API Key",
+      "type": "password",
+      "secret": true,
+      "required": true,
+      "help": "在聚影站点个人设置中生成，用于调用 /api/key/v1/checkin/ 接口。"
+    },
+    {
+      "key": "scheduleEnabled",
+      "label": "启用每日定时签到",
+      "type": "boolean",
+      "defaultValue": true,
+      "help": "关闭后只能手动运行。"
+    },
+    {
+      "key": "cron",
+      "label": "执行周期",
+      "type": "text",
+      "required": true,
+      "defaultValue": "10 0 * * *",
+      "help": "5 位 cron 表达式，默认每天 00:10。"
+    }
+  ],
+  "ui": {
+    "entry": "ui/index.html",
+    "pages": [
+      { "key": "records", "title": "签到记录" }
+    ]
+  },
+  "dataRetentionDays": 90
+}

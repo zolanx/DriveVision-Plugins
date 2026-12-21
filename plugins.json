@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "plugins": {
+    "jying-checkin": {
+      "name": "聚影自动签到",
+      "description": "用聚影个人 API Key 每日自动签到，记录历史并发送站内通知。",
+      "version": "0.1.0",
+      "author": "zolan",
+      "icon": "plugins/jying-checkin/icon.png",
+      "apiVersion": "1.0",
+      "release": true,
+      "releaseTag": "jying-checkin_v0.1.0",
+      "asset": "jying-checkin_v0.1.0.zip"
+    }
+  }
+}

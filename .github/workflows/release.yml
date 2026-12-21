@@ -1,0 +1,27 @@
+name: Release plugin
+
+on:
+  push:
+    tags:
+      - "jying-checkin_v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: plugins/jying-checkin/go.mod
+      - name: Build plugin package
+        run: node scripts/build-plugin.mjs jying-checkin
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "$tag" --notes "聚影自动签到插件 $tag"
+          gh release upload "$tag" "dist/${tag}.zip" --clobber
