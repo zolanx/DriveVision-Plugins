@@ -38,7 +38,7 @@ https://raw.githubusercontent.com/<owner>/<repo>/HEAD/plugins.json
 https://github.com/<owner>/<repo>/releases/download/<releaseTag>/<asset>
 ```
 
-`plugins.json` 中每个已发布插件必须提供 `releaseTag` 和 `asset`。当前不填写 `sha256`；字段可选，后续可在 Release 资产生成后回填。
+`plugins.json` 中每个已发布插件必须提供 `releaseTag` 和 `asset`；发布完成后从 Release 资产 digest 回填 `sha256`，安装器下载后会校验。
 
 ## 构建
 

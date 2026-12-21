@@ -156,6 +156,7 @@ node scripts/build-plugin.mjs jying-checkin
 3. 提交并推送 `main`。
 4. 创建并推送 tag `jying-checkin_v0.1.0`。
 5. GitHub Actions 构建 zip，并创建或更新对应 GitHub Release。
+6. 从 Release 资产的 SHA-256 digest 回填 `plugins.json` 的 `sha256`，再提交并推送 `main`。
 
 tag 必须与 `plugins.json` 中的 `releaseTag` 一致。Gitea 仓库不会运行 GitHub Actions，发布前需要先同步到 GitHub。
 
