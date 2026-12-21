@@ -1,5 +1,6 @@
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -27,7 +28,33 @@ const asset = `${pluginId}_v${manifest.version}.zip`;
 const zipPath = join(releaseDir, asset);
 rmSync(zipPath, { force: true });
 const files = ["manifest.json", "plugin.wasm", "README.md", "icon.png", "ui/index.html"];
-const pack = spawnSync("tar", ["-a", "-cf", zipPath, "-C", pluginDir, ...files], { stdio: "inherit" });
+const quotePowerShell = (value) => `'${value.replaceAll("'", "''")}'`;
+let stagingDir = "";
+let pack;
+try {
+  if (process.platform === "win32") {
+    stagingDir = mkdtempSync(join(tmpdir(), "drivevision-plugin-"));
+    for (const file of files) {
+      const target = join(stagingDir, file);
+      mkdirSync(dirname(target), { recursive: true });
+      cpSync(join(pluginDir, file), target);
+    }
+    pack = spawnSync("powershell.exe", [
+      "-NoProfile",
+      "-NonInteractive",
+      "-Command",
+      `$ErrorActionPreference = 'Stop'; Compress-Archive -Path ${quotePowerShell(join(stagingDir, "*"))} -DestinationPath ${quotePowerShell(zipPath)} -Force`
+    ], { stdio: "inherit" });
+  } else {
+    pack = spawnSync("zip", ["-q", "-r", zipPath, ...files], { cwd: pluginDir, stdio: "inherit" });
+  }
+} finally {
+  if (stagingDir) rmSync(stagingDir, { recursive: true, force: true });
+}
+if (pack.error) {
+  console.error(pack.error.message);
+  process.exit(1);
+}
 if (pack.status !== 0) {
   process.exit(pack.status ?? 1);
 }
