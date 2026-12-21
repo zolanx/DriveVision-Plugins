@@ -1,6 +1,6 @@
-# DriveVision 第三方插件仓库
+# DriveVision 官方插件仓库
 
-本仓库维护 DriveVision 第三方插件源码、插件索引和发布流程。一个仓库可以包含多个插件；DriveVision 通过仓库根目录的 `plugins.json` 发现插件，并从 GitHub Release 下载对应 zip 包。
+本仓库是 DriveVision 的官方插件仓库，维护插件源码、插件索引和发布流程。一个仓库可以包含多个插件；DriveVision 通过仓库根目录的 `plugins.json` 发现插件，并从 GitHub Release 下载对应 zip 包。
 
 ## 仓库结构
 
@@ -29,7 +29,7 @@
 
 ## 安装
 
-DriveVision 插件仓库安装器只读取公开 GitHub 仓库。将本仓库同步到 GitHub 后，在 DriveVision 的插件发现页填写该 GitHub 仓库地址即可。
+DriveVision 插件市场只读取公开 GitHub 仓库。本仓库地址为 `https://github.com/zolanx/DriveVision-Plugins`，默认预置在插件市场，并显示「官方」标记。
 
 安装器读取：
 
