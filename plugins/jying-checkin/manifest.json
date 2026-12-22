@@ -9,6 +9,9 @@
   "runtime": "wasm",
   "activation": "toggle",
   "entry": "plugin.wasm",
+  "dataView": true,
+  "purge": true,
+  "reset": true,
   "capabilities": ["task"],
   "permissions": {
     "network": ["https://www.jying.top", "https://jying.top"],
