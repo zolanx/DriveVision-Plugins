@@ -3,8 +3,9 @@
 DriveVision 第三方任务插件，使用聚影个人 API Key 每日自动执行普通签到，保存最近记录并发送站内通知。
 
 - 插件 ID：`jying-checkin`
-- 插件版本：`0.1.0`
+- 插件版本：`0.1.1`
 - 作者：`zolan`
+- 类型：`task`（任务）
 - 能力：`task`
 - 运行时：WASI / WebAssembly
 - 最低宿主 API：`1.0`
@@ -24,7 +25,7 @@ DriveVision 第三方任务插件，使用聚影个人 API Key 每日自动执�
 
 插件仓库同步到 GitHub 后，在 DriveVision 的插件发现页添加该 GitHub 仓库并安装 `jying-checkin`。
 
-安装包为 `jying-checkin_v0.1.0.zip`，包内包含：
+安装包为 `jying-checkin_v0.1.1.zip`，包内包含：
 
 ```text
 manifest.json
@@ -40,7 +41,7 @@ ui/index.html
 | --- | --- | --- | --- |
 | `apiKey` | 密码 / 密钥，必填 | 无 | 聚影站点个人设置中生成的 API Key |
 | `scheduleEnabled` | 布尔开关 | 开启 | 关闭后不参与定时调度，仍可手动运行 |
-| `cron` | 文本，必填 | `10 0 * * *` | 5 位 cron 表达式，默认每天 00:10 执行 |
+| `cron` | cron 选择器，必填 | `10 0 * * *` | 5 位 cron 表达式，通过界面设置即可，默认每天 00:10 执行 |
 
 `apiKey` 通过 `secrets.get` 读取，兼容从 `config.get` 读取。界面和日志不得输出密钥明文。
 
@@ -147,14 +148,14 @@ manifest 声明以下权限：
 node scripts/build-plugin.mjs jying-checkin
 ```
 
-脚本设置 `GOOS=wasip1`、`GOARCH=wasm`，使用 `go build -buildmode=c-shared` 生成 `plugin.wasm`，再打包为 `dist/jying-checkin_v0.1.0.zip`。
+脚本设置 `GOOS=wasip1`、`GOARCH=wasm`，使用 `go build -buildmode=c-shared` 生成 `plugin.wasm`，再打包为 `dist/jying-checkin_v0.1.1.zip`。
 
 ## 发布
 
 1. 更新 `manifest.json` 的 `version`。
 2. 同步更新根目录 `plugins.json` 的 `version`、`releaseTag` 和 `asset`。
 3. 提交并推送 `main`。
-4. 创建并推送 tag `jying-checkin_v0.1.0`。
+4. 创建并推送 tag `jying-checkin_v0.1.1`。
 5. GitHub Actions 构建 zip，并创建或更新对应 GitHub Release。
 6. 从 Release 资产的 SHA-256 digest 回填 `plugins.json` 的 `sha256`，再提交并推送 `main`。
 

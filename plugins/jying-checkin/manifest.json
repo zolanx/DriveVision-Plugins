@@ -3,11 +3,12 @@
   "id": "jying-checkin",
   "name": "聚影自动签到",
   "description": "用聚影个人 API Key 每日自动签到，记录历史并发送站内通知。",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "zolan",
   "apiVersion": "1.0",
   "runtime": "wasm",
   "activation": "toggle",
+  "type": "task",
   "entry": "plugin.wasm",
   "dataView": true,
   "purge": true,
@@ -47,10 +48,10 @@
     {
       "key": "cron",
       "label": "执行周期",
-      "type": "text",
+      "type": "cron",
       "required": true,
       "defaultValue": "10 0 * * *",
-      "help": "5 位 cron 表达式，默认每天 00:10。"
+      "help": "5 位 cron 表达式，默认每天 00:10，按系统时区解释。"
     }
   ],
   "ui": {

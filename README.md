@@ -23,7 +23,7 @@
 
 | 插件 ID | 名称 | 版本 | 文档 |
 | --- | --- | --- | --- |
-| `jying-checkin` | 聚影自动签到 | `0.1.0` | [`plugins/jying-checkin/README.md`](plugins/jying-checkin/README.md) |
+| `jying-checkin` | 聚影自动签到 | `0.1.1` | [`plugins/jying-checkin/README.md`](plugins/jying-checkin/README.md) |
 
 插件 API、配置、权限、数据、界面和排障说明由各插件目录内的 `README.md` 维护。根目录只记录仓库级约定。
 
